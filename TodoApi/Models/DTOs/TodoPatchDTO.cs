@@ -1,4 +1,4 @@
-namespace TodoApi.Models;
+namespace TodoApi.Models.DTOs;
 
 public class TodoPatchDTO
 {

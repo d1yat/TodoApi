@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TodoApi.Models;
+using TodoApi.Models.DTOs;
+using TodoApi.Models.Entities;
 
 [Route("api/[controller]")]
 [ApiController]
