@@ -73,6 +73,40 @@ public class TodoItemsController : ControllerBase
         return NoContent();
     }
 
+    [HttpPatch("{id}")]
+    public async Task<IActionResult> PatchTodoItem(long? id, TodoPatchDTO inputTodo)
+    {
+        var todoItem = await _context.TodoItems.FindAsync(id);
+        if (todoItem == null)
+        {
+            return NotFound();
+        }
+
+        if (inputTodo.Name != null)
+            todoItem.Name = inputTodo.Name;
+        
+        if (inputTodo.IsComplete != null)
+            todoItem.IsComplete = inputTodo.IsComplete.Value;
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!TodoItemExists(id))
+            {
+                return NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        return NoContent();
+    }
+
     // POST: api/TodoItem
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
