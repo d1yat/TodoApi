@@ -25,14 +25,14 @@ public class TodoItemsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<TodoItemDTO>> GetTodoItem(long id)
     {
-        var todoitem = await _context.TodoItems.FindAsync(id);
+        var todoItem = await _context.TodoItems.FindAsync(id);
 
-        if (todoitem == null)
+        if (todoItem == null)
         {
             return NotFound();
         }
 
-        return ItemToDTO(todoitem);
+        return ItemToDTO(todoItem);
     }
 
     // PUT: api/TodoItem/5
@@ -94,13 +94,13 @@ public class TodoItemsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteTodoItem(long? id)
     {
-        var todoitem = await _context.TodoItems.FindAsync(id);
-        if (todoitem == null)
+        var todoItem = await _context.TodoItems.FindAsync(id);
+        if (todoItem == null)
         {
             return NotFound();
         }
 
-        _context.TodoItems.Remove(todoitem);
+        _context.TodoItems.Remove(todoItem);
         await _context.SaveChangesAsync();
 
         return NoContent();
